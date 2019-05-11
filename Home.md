@@ -1,18 +1,46 @@
-# ProximaX Catapult SDK for Java/Kotlin/Scala
+# ProximaX Sirius Blockchain Java SDK #
 
-This SDK can be used by JVM based languages like Java/Kotlin/Scala.
+Official ProximaX Sirius Blockchain SDK Library in Java.
 
-## Installation
+The ProximaX Sirius Catapult Chain Java SDK is a Java library for interacting with the Sirius Blockchain. It provides a complete library set coverage, and supports synchronous and asynchronous requests. This SDK can be used with JVM-based languages like Java, Kotlin, Scala.
 
-At the moment there is no public repository hosting the SDK
+## Use the library ##
 
-### Build from source code
+This library requires use of Java8. SDK is published to [Maven Central](https://search.maven.org/). 
 
-1. clone repository https://github.com/proximax-storage/java-xpx-catapult-sdk
+[[Examples section|Examples]] provides walkthrough of the SDK use. Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/integration-test/java/io/proximax/sdk) for working examples how to use the library.
+
+To include library and its dependencies, add following to your build script:
+
+### Maven ###
+
+```xml
+<dependency>
+    <groupId>io.proximax</groupId>
+    <artifactId>java-xpx-catapult-sdk</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+### Gradle ###
+
+```gradle
+compile 'io.proximax:java-xpx-catapult-sdk:0.1.0'
+```
+
+## Contribution ##
+
+We'd love to get more people involved in the project. Please feel free to [raise issue](https://github.com/proximax-storage/java-xpx-catapult-sdk/issues/new) or PR and we'll review your contribution.
+
+## License ##
+
+Project is licensed under Apache License Version 2.0. See [LICENSE](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/LICENSE) file for details.
+
+## Build from source code
+
+1. clone repository https://github.com/proximax-storage/java-xpx-catapult-sdk and `cd` to the working tree
 2. set variable `JAVA_HOME` to the location of Java8 JDK
-3. run build `./gradlew clean test jar`
-4. find the sdk jar in `build/jars`
+3. run build `./gradlew jar`
+4. find the SDK jar in `build/jars`
 
-## Examples
-
-coming soon
+<p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
