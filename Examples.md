@@ -23,6 +23,16 @@ It is possible to create Namespace aliases for Accounts and Mosaics. Once alias 
 
 See [E2EAliasTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2EAliasTest.java#L58)
 
+## Blockchain
+
+`BlockchainHttp` allows caller to query for
+
+* block information
+* block transactions
+* block height
+* blockchain score
+* blockchain storage
+
 ## Metadata
 
 Metadata allow tagging of Accounts, Mosaics and Namespaces with a key-value pairs of data. This can be used for purposes like blacklisting. 
