@@ -38,7 +38,7 @@ Project is licensed under Apache License Version 2.0. See [LICENSE](https://gith
 
 1. clone repository https://github.com/proximax-storage/java-xpx-catapult-sdk and `cd` to the working tree
 2. set variable `JAVA_HOME` to the location of Java8 JDK
-3. run build `./gradlew jar`
+3. run build `./gradlew assemble`
 4. find the SDK jar in `build/jars`
 
 <p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
