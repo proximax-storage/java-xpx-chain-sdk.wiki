@@ -1,5 +1,3 @@
-# Examples #
-
 <b>NOTICE</b> This page will eventually provide walk-through examples of complete feature-set. For now please refer to [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/integration-test/java/io/proximax/sdk) for working examples how to use the library.
 
 ## Transactions
