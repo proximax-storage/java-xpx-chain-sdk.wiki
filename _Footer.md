@@ -1,0 +1,1 @@
+<p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
