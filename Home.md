@@ -28,21 +28,9 @@ compile 'io.proximax:java-xpx-catapult-sdk:0.1.0'
 
 ## Contribution ##
 
-We'd love to get more people involved in the project. Please feel free to [raise issue](https://github.com/proximax-storage/java-xpx-catapult-sdk/issues/new) or PR and we'll review your contribution. All jUnit tests and all integration tests need to pass for pull requests.
+We'd love to get more people involved in the project. Please feel free to [raise issue](https://github.com/proximax-storage/java-xpx-catapult-sdk/issues/new) or PR and we'll review your contribution. 
 
-### Build from source code ###
-
-1. clone repository https://github.com/proximax-storage/java-xpx-catapult-sdk and `cd` to the working tree
-2. set variable `JAVA_HOME` to the location of Java8 JDK
-3. run build and jUnit tests `./gradlew build`
-4. find the SDK jar in `build/jars`
-
-### Run integration tests ###
-
-Integration tests are not executed during build by default because they use actual network and burn tokens. To run integration tests you need to do following
-
-1. set environment variable `SEED_ACCOUNT_PRIVATE_KEY` to private key of account that has some network currency (20 should be enough). Tests try to recover the funds back to the seed account but can fail
-2. run integration tests `./gradlew integrationTest`
+See [[Development]] page for details on how to build the library and verify that your changes meet requirements.
 
 ## License ##
 
