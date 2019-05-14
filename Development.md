@@ -34,3 +34,5 @@ If you want to get clean report then
 2. run `./gradlew clean build e2eTest jacocoTestReport`
 
 Report will be in directory `build/reports/jacoco/test/html`
+
+<p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
