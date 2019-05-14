@@ -81,3 +81,5 @@ See [E2ESecretTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/bl
 ## Transfers
 
 Transfer transaction can deliver specified amount of mosaic and message to recipient account. Message can be plain-text or secure. Secure message can be decoded only with knowledge of recipient's private key.
+
+<p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
