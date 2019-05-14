@@ -34,7 +34,7 @@ We'd love to get more people involved in the project. Please feel free to [raise
 
 1. clone repository https://github.com/proximax-storage/java-xpx-catapult-sdk and `cd` to the working tree
 2. set variable `JAVA_HOME` to the location of Java8 JDK
-3. run build `./gradlew assemble`
+3. run build and jUnit tests `./gradlew build`
 4. find the SDK jar in `build/jars`
 
 ### Run integration tests ###
