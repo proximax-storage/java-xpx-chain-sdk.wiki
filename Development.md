@@ -16,7 +16,7 @@ Basic batch of quick low-level tests is executed automatically with every build.
 Integration tests are not executed during build by default because they use actual network and burn tokens. To run integration tests you need to do following
 
 1. configure the test parameters (node url, network type, seed account, timeout). There are 2 options how to do this:
-    - edit `e2e/resources/config.properties` (`nem2sdk.conf.url`, `nem2sdk.conf.network_type`, `nem2sdk.conf.seed.private_key`, `nem2sdk.conf.timeout`)
+    - edit `e2e/resources/config.properties` (`xpxsdk.conf.url`, `xpxsdk.conf.network_type`, `xpxsdk.conf.seed.private_key`, `xpxsdk.conf.timeout`)
     - set environment variables (`E2E_URL`, `E2E_NETWORK_TYPE`, `E2E_SEED_PRIVATE_KEY`, `E2E_TIMEOUT`)
 2. run integration tests `./gradlew e2eTest`
 
