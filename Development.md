@@ -35,4 +35,14 @@ If you want to get clean report then
 
 Report will be in directory `build/reports/jacoco/test/html`
 
+## Publishing ##
+
+Publishing requires [OpenPGP credentials](https://docs.gradle.org/current/userguide/signing_plugin.html#sec:signatory_credentials) to be configured for signing of the publication.
+
+Before publishing make sure that
+* signing credentials are set-up and `~/.gradle/gradle.properties` contains signing configuration
+* you have publishing credentials to maven central and those credentials are present in `~/.gradle/gradle.properties` (`nexusUsername`, `nexusPassword`)
+
+To perform publishing run `./gradlew publish`
+
 <p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
