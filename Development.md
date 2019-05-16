@@ -7,6 +7,8 @@ All jUnit tests and all integration tests need to pass for pull requests.
 3. run build and jUnit tests `./gradlew build`
 4. find the SDK jar in `build/jars`
 
+If you need SDK jar together with all the dependencies then run `./gradlew distZip`. That will create zip archive in `build/distributions` with all the jars needed to use the SDK.
+
 ## Run unit tests ##
 
 Basic batch of quick low-level tests is executed automatically with every build. HTML report can be found in `build/reports/tests/test`.
