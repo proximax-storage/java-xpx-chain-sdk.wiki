@@ -1,14 +1,14 @@
 Official ProximaX Sirius Blockchain SDK Library in Java.
 
-The ProximaX Sirius Catapult Chain Java SDK is a Java library for interacting with the Sirius Blockchain. It provides a complete library set coverage, and supports synchronous and asynchronous requests. This SDK can be used with JVM-based languages like Java, Kotlin, Scala.
+The ProximaX Sirius Catapult Chain Java SDK is a Java library for interacting with the Sirius Blockchain. It provides a complete library set coverage, and supports synchronous and asynchronous requests. This SDK can be used with JVM-based languages like Java, Kotlin, Scala and in Android applications.
+
+Current version of the library is <b>0.1.0</b>
 
 ## Use the library ##
 
-This library requires use of Java8. SDK is published to [Maven Central](https://search.maven.org/).
+This library requires use of Java8 and is published to [Maven Central](https://search.maven.org/). It is supported also on Android, see [[Android support]] wiki for details.
 
-Library is supported on Android. See [[Android support]] wiki for details.
-
-[[SDK reference section|SDK reference]] provides walkthrough of the SDK use. Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library.
+[[SDK reference section|SDK reference]] provides walk-through of the SDK use. Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library.
 
 To include library and its dependencies, add following to your build script:
 
@@ -18,14 +18,14 @@ To include library and its dependencies, add following to your build script:
 <dependency>
     <groupId>io.proximax</groupId>
     <artifactId>java-xpx-catapult-sdk</artifactId>
-    <version>0.1.0</version>
+    <version>${javaXpxVersion}</version>
 </dependency>
 ```
 
 ### Gradle ###
 
 ```gradle
-compile 'io.proximax:java-xpx-catapult-sdk:0.1.0'
+compile "io.proximax:java-xpx-catapult-sdk:${javaXpxVersion}"
 ```
 
 ## Contribution ##
