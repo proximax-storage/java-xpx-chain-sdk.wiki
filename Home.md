@@ -8,7 +8,7 @@ This library requires use of Java8. SDK is published to [Maven Central](https://
 
 Library is supported on Android. See [[Android support]] wiki for details.
 
-[[Examples section|Examples]] provides walkthrough of the SDK use. Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/integration-test/java/io/proximax/sdk) for working examples how to use the library.
+[[SDK reference section|SDK reference]] provides walkthrough of the SDK use. Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/integration-test/java/io/proximax/sdk) for working examples how to use the library.
 
 To include library and its dependencies, add following to your build script:
 
