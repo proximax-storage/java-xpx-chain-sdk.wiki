@@ -4,7 +4,9 @@ The ProximaX Sirius Catapult Chain Java SDK is a Java library for interacting wi
 
 ## Use the library ##
 
-This library requires use of Java8. SDK is published to [Maven Central](https://search.maven.org/). 
+This library requires use of Java8. SDK is published to [Maven Central](https://search.maven.org/).
+
+Library is supported on Android. See [[Android]] for details.
 
 [[Examples section|Examples]] provides walkthrough of the SDK use. Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/integration-test/java/io/proximax/sdk) for working examples how to use the library.
 
