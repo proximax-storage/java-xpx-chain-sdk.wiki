@@ -26,9 +26,9 @@ Note that the `isNetworkTypeValid()` method also loads the network type if it wa
 
 ## Transactions
 
-`TransactionHttp` allows caller to announce signed transactions to the network. This is how all transactions are submitted.
+`TransactionHttp` allows caller to announce signed transactions to the network via method `announce`. This is how all transactions are submitted.
 
-See [E2EAccountTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAccountTest.java#L41) or any other test that submits requests to change something.
+See [E2ETransferTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ETransferTest.java#L148) or any other test that submits requests to change something.
 
 ## Accounts
 
