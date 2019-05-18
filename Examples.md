@@ -17,7 +17,7 @@ TransactionRepository transactionRepo = api.createTransactionRepository();
 Listener listener = api.createListener();
 ```
 
-It is also possible to create instance directly specifying the `NetworkType` and then mae sure it matches network type declared by the network as follows (using Apache `commons-lang3`)
+It is also possible to create instance directly specifying the `NetworkType` and then make sure it matches network type declared by the network as follows (using Apache `commons-lang3`)
 ```java
 BlockchainApi api = new BlockchainApi(new URL("http://localhost:3000"), NetworkType.MAIN_NET);
 Validate.isTrue(api.isNetworkTypeValid());
