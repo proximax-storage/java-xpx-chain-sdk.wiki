@@ -1,4 +1,28 @@
-<b>NOTICE</b> This page will eventually provide walk-through examples of complete feature-set. For now please refer to [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/integration-test/java/io/proximax/sdk) for working examples how to use the library.
+<b>NOTICE</b> This page will eventually provide walk-through examples of complete feature-set. For now please refer to [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library.
+
+## Central blockchain interface ##
+
+SDK provides notion of `BlockchainAPI` which is then used to create instances of all the services provided by the blockchain.
+
+Here is example how to create some of the services
+```java
+// create instance of the API
+BlockchainApi api = new BlockchainApi(new URL("http://localhost:3000"));
+// create instances of the services to access the network
+BlockchainRepository blockchainRepo = api.createBlockchainRepository();
+NetworkRepository networkRepo = api.createNetworkRepository();
+AccountRepository accountRepo = api.createAccountRepository();
+TransactionRepository transactionRepo = api.createTransactionRepository();
+// prepare listener
+Listener listener = api.createListener();
+```
+
+It is also possible to create instance directly specifying the `NetworkType` and then mae sure it matches network type declared by the network as follows (using Apache `commons-lang3`)
+```java
+BlockchainApi api = new BlockchainApi(new URL("http://localhost:3000"), NetworkType.MAIN_NET);
+Validate.isTrue(api.isNetworkTypeValid());
+```
+Note that the `isNetworkTypeValid()` method also loads the network type if it was not already lazy-loaded or specified in constructor.
 
 ## Transactions
 
