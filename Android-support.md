@@ -3,7 +3,7 @@ Android support is currently experimental
 Android API level 26 and up is directly supported by the library. Simply add it as a dependency to your application `build.gradle` file as follows and you can work with it as in any other java application.
 
 ```gradle
-implementation 'io.proximax:java-xpx-catapult-sdk:0.1.0'
+implementation "io.proximax:java-xpx-catapult-sdk:${javaXpxVersion}"
 ```
 ## Support for older Android API levels ##
 
