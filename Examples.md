@@ -4,7 +4,7 @@
 
 `AccountHttp` allows caller to announce signed transactions to the network. This is how all transactions are submitted.
 
-See [E2EAccountTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2EAccountTest.java#L41) or any other test that submits requests to change something.
+See [E2EAccountTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAccountTest.java#L41) or any other test that submits requests to change something.
 
 ## Accounts
 
@@ -13,13 +13,13 @@ See [E2EAccountTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/b
 * account information
 * incoming and outgoing transactions
 
-See [E2EAccountTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2EAccountTest.java#L41)
+See [E2EAccountTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAccountTest.java#L41)
 
 ## Alias
 
 It is possible to create Namespace aliases for Accounts and Mosaics. Once alias is created it is possible to use the Namespace and aliased object interchangeably.
 
-See [E2EAliasTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2EAliasTest.java#L58)
+See [E2EAliasTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAliasTest.java#L58)
 
 ## Blockchain
 
@@ -31,7 +31,7 @@ See [E2EAliasTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blo
 * blockchain score
 * blockchain storage
 
-See [E2EBlockchainTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2EBlockchainTest.java#L32)
+See [E2EBlockchainTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java#L32)
 
 ## Metadata
 
@@ -45,7 +45,7 @@ Metadata have following limitations
 * maximum `value` length is 1024 characters
 * maximum number of metadata key-value pairs is 10
 
-See [E2EMetadataTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2EMetadataTest.java#L58)
+See [E2EMetadataTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMetadataTest.java#L58)
 
 ## Mosaics
 
@@ -56,13 +56,13 @@ Mosaics represent tokens on the network.
 * mosaic information by mosaic ID
 * mosaic names defined as aliases for the mosaic
 
-See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2EMosaicTest.java#L52)
+See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java#L52)
 
 ## Multi-signature accounts
 
 Multi-signature account requires or allows multiple signatories to make transfers from the account.
 
-See [E2EMultisigTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2EMultisigTest.java#L49)
+See [E2EMultisigTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMultisigTest.java#L49)
 
 ## Namespaces
 
@@ -70,13 +70,13 @@ Namespaces are similar to domain names. Root namespace (similar to top-level dom
 
 `NamespaceHttp` allow caller to query for namespace information. Namespaces are used to create aliases to mosaics and accounts.
 
-See [E2ENamespaceTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2ENamespaceTest.java#L51)
+See [E2ENamespaceTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ENamespaceTest.java#L51)
 
 ## Secret lock and Proof
 
 Secret Lock and Proof allow exchange of secret between parties. This can be used for cross-chain swaps.
 
-See [E2ESecretTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/integration-test/java/io/proximax/sdk/E2ESecretTest.java#L49)
+See [E2ESecretTest](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ESecretTest.java#L49)
 
 ## Transfers
 
