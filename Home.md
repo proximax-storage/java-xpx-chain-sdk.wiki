@@ -8,7 +8,11 @@ Current version of the library is <b>0.1.0</b>
 
 This library requires use of Java8 and is published to [Maven Central](https://search.maven.org/). It is supported also on Android, see [[Android support]] wiki for details.
 
-[[SDK reference section|SDK reference]] provides walk-through of the SDK use. Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library.
+Documentation is available here
+
+* [[SDK reference section|SDK reference]] provides walk-through of the SDK use
+* Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library
+* [JavaDoc](https://proximax-storage.github.io/java-xpx-catapult-sdk/javadoc/) is published online
 
 To include library and its dependencies, add following to your build script:
 
