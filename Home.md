@@ -12,7 +12,7 @@ Documentation is available here
 
 * [[SDK reference section|SDK reference]] provides walk-through of the SDK use
 * Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library
-* [JavaDoc](https://proximax-storage.github.io/java-xpx-catapult-sdk/javadoc/) is published online
+* Latest JavaDoc is published [here](https://proximax-storage.github.io/java-xpx-catapult-sdk/javadoc/) but you can also use JavaDoc jar from specific [release](https://github.com/proximax-storage/java-xpx-catapult-sdk/releases)
 
 To include library and its dependencies, add following to your build script:
 
