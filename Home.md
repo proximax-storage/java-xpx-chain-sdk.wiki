@@ -11,8 +11,8 @@ This library requires use of Java8 and is published to [Maven Central](https://s
 Documentation is available here
 
 * [[SDK reference section|SDK reference]] provides walk-through of the SDK use
-* Check [integration tests](https://github.com/proximax-storage/java-xpx-catapult-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library
-* Latest JavaDoc is published [here](https://proximax-storage.github.io/java-xpx-catapult-sdk/javadoc/) but you can also use JavaDoc jar from specific [release](https://github.com/proximax-storage/java-xpx-catapult-sdk/releases)
+* Check [integration tests](https://github.com/proximax-storage/java-xpx-chain-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library
+* Latest JavaDoc is published [here](https://proximax-storage.github.io/java-xpx-chain-sdk/javadoc/) but you can also use JavaDoc jar from specific [release](https://github.com/proximax-storage/java-xpx-chain-sdk/releases)
 
 To include library and its dependencies, add following to your build script:
 
@@ -21,7 +21,7 @@ To include library and its dependencies, add following to your build script:
 ```xml
 <dependency>
     <groupId>io.proximax</groupId>
-    <artifactId>java-xpx-catapult-sdk</artifactId>
+    <artifactId>java-xpx-chain-sdk</artifactId>
     <version>${javaXpxVersion}</version>
 </dependency>
 ```
@@ -29,17 +29,17 @@ To include library and its dependencies, add following to your build script:
 ### Gradle ###
 
 ```gradle
-compile "io.proximax:java-xpx-catapult-sdk:${javaXpxVersion}"
+compile "io.proximax:java-xpx-chain-sdk:${javaXpxVersion}"
 ```
 
 ## Contribution ##
 
-We'd love to get more people involved in the project. Please feel free to [raise issue](https://github.com/proximax-storage/java-xpx-catapult-sdk/issues/new) or PR and we'll review your contribution. 
+We'd love to get more people involved in the project. Please feel free to [raise issue](https://github.com/proximax-storage/java-xpx-chain-sdk/issues/new) or PR and we'll review your contribution. 
 
 See [[Development]] page for details on how to build the library and verify that your changes meet requirements.
 
 ## License ##
 
-Project is licensed under Apache License Version 2.0. See [LICENSE](https://github.com/proximax-storage/java-xpx-catapult-sdk/blob/master/LICENSE) file for details.
+Project is licensed under Apache License Version 2.0. See [LICENSE](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/LICENSE) file for details.
 
 <p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
