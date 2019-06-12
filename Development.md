@@ -2,7 +2,7 @@ All jUnit tests and all integration tests need to pass for pull requests.
 
 ## Build from source code ##
 
-1. clone repository https://github.com/proximax-storage/java-xpx-catapult-sdk and `cd` to the working tree
+1. clone repository https://github.com/proximax-storage/java-xpx-chain-sdk and `cd` to the working tree
 2. set variable `JAVA_HOME` to the location of Java8 JDK
 3. run build and jUnit tests `./gradlew build`
 4. find the SDK jar in `build/jars`
