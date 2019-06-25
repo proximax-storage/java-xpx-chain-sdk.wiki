@@ -6,7 +6,7 @@ Current version of the library is <b>0.1.0</b>
 
 ## Use the library ##
 
-This library requires use of Java8 and is published to [Maven Central](https://search.maven.org/). It is supported also on Android, see [[Android support]] wiki for details.
+This library requires use of Java8. Releases are published to [Maven Central](https://search.maven.org/) and snapshots of master branch are published to [snapshot repository](https://oss.sonatype.org/content/repositories/snapshots). It is supported also on Android, see [[Android support]] wiki for details.
 
 Documentation is available here
 
