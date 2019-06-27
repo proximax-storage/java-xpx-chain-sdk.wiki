@@ -2,11 +2,15 @@ Official ProximaX Sirius Blockchain SDK Library in Java.
 
 The ProximaX Sirius Catapult Chain Java SDK is a Java library for interacting with the Sirius Blockchain. It provides a complete library set coverage, and supports synchronous and asynchronous requests. This SDK can be used with JVM-based languages like Java, Kotlin, Scala and in Android applications.
 
-Current version of the library is <b>0.2.0</b>
+Current version of the library is <b>0.3.1</b>
 
 ## Use the library ##
 
-This library requires use of Java8. Releases are published to [Maven Central](https://search.maven.org/) and snapshots of master branch are published to [snapshot repository](https://oss.sonatype.org/content/repositories/snapshots). It is supported also on Android, see [[Android support]] wiki for details.
+This library requires use of Java8. Releases are published to 
+* releases are published to [Maven Central](https://mvnrepository.com/artifact/io.proximax/java-xpx-chain-sdk) 
+* snapshots of master branch are published to [sonatype snapshot repository](https://oss.sonatype.org/content/repositories/snapshots).
+
+Library is supported also on Android, see [[Android support]] wiki for details.
 
 Documentation is available here
 
