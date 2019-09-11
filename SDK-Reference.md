@@ -26,12 +26,7 @@ Note that the `isNetworkTypeValid()` method also loads the network type if it wa
 
 ## Transaction builders
 
-BlockchainApi provides `transact()` method which returns instance of `TransactionBuilderFactory`. This can be initialized with desired defaults for
-* transaction deadline - no default
-* network type - default retrieved from `BlockchainApi`
-* fee calculation strategy - default is `MEDIUM`
-
-See [[Transaction builders]] for complete reference.
+BlockchainApi provides `transact()` method which returns instance of `TransactionBuilderFactory`. See [[Transaction builders]] for complete reference.
 
 ## Data repositories
 
