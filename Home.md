@@ -2,8 +2,6 @@ Official ProximaX Sirius Blockchain SDK Library in Java.
 
 The ProximaX Sirius Catapult Chain Java SDK is a Java library for interacting with the Sirius Blockchain. It provides a complete library set coverage, and supports synchronous and asynchronous requests. This SDK can be used with JVM-based languages like Java, Kotlin, Scala and in Android applications.
 
-Current version of the library is <b>0.4.0</b>
-
 ## Use the library ##
 
 This library requires use of Java8. Releases are published to 
@@ -18,24 +16,7 @@ Documentation is available here
 * Check [integration tests](https://github.com/proximax-storage/java-xpx-chain-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library
 * Latest JavaDoc is published [here](https://proximax-storage.github.io/java-xpx-chain-sdk/javadoc/) but you can also use JavaDoc jar from specific [release](https://github.com/proximax-storage/java-xpx-chain-sdk/releases)
 
-To include library and its dependencies, add following to your build script:
-
-### Maven ###
-
-```xml
-<dependency>
-    <groupId>io.proximax</groupId>
-    <artifactId>java-xpx-chain-sdk</artifactId>
-    <version>${javaXpxVersion}</version>
-</dependency>
-```
-
-### Gradle ###
-
-```gradle
-compile "io.proximax:java-xpx-chain-sdk:${javaXpxVersion}"
-```
-
+See [README](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/README.md) for instructions on how to include library and its dependencies in your build.
 ## Contribution ##
 
 We'd love to get more people involved in the project. Please feel free to [raise issue](https://github.com/proximax-storage/java-xpx-chain-sdk/issues/new) or PR and we'll review your contribution. 
