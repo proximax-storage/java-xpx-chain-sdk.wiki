@@ -7,6 +7,15 @@ Transaction builders are created by a factory retrieved by `BlockchainApi#transa
 
 Following are examples of use of transaction builders. Paragraph title matches method name on the `TransactionBuilderFactory` represented as transact object which is initialized for default deadline.
 
+```java
+// retrieve builder factory from BlockchainApi
+TransactionRepository transact = api.transact();
+// set default transaction deadline
+transact.setDeadlineMillis(DEFAULT_DEADLINE_DURATION);
+// in our examples we will b setting ZERO fee calcuation strategy - i.e. no fees
+transact.setFeeCalculationStrategy(FeeCalculationStrategy.ZERO);
+```
+
 ### accountLink
 
 ```java
