@@ -8,7 +8,7 @@ Latest version of the library is **0.5.0** (latest snapshot release from master 
 
 This library requires use of Java8. Releases are published to 
 * releases are published to [Maven Central](https://search.maven.org/search?q=a:java-xpx-chain-sdk) 
-* snapshots of master branch are published to [sonatype snapshot repository](https://oss.sonatype.org/content/repositories/snapshots).
+* [snapshots](https://oss.sonatype.org/content/repositories/snapshots/io/proximax/java-xpx-chain-sdk/) of master branch are published to [sonatype snapshot repository](https://oss.sonatype.org/content/repositories/snapshots).
 
 Library is supported also on Android, see [[Android support]] wiki for details.
 
