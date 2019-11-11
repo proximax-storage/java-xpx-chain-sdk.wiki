@@ -216,7 +216,7 @@ Transaction to register new namespace. Namespaces are either root or sub-namespa
 
 ### secretLock, secretProof
 
-Secret lock and secret proof are typically used for cross-chain swaps. Cross-chain swap is realized by 2 lock-proof pairs. Be careful to have lock duration expired well before lock transaction deadline.
+Secret lock and secret proof are typically used for cross-chain swaps. Cross-chain swap is realized by 2 lock-proof pairs. Be careful to set up lock durations so that both parties have time to provide proofs.
 
 ```java
       // lock funds as specified
@@ -238,14 +238,10 @@ Secret lock and secret proof are typically used for cross-chain swaps. Cross-cha
             .build();
 ```
 
-### 
-
-```java
-
-```
-
 ### transfer
 
-```java
+Trasfer mosaic and/or a message to recipient account.
 
+```java
+      TransferTransaction transfer = transact.transfer().mosaics(amount).to(recipient).message(message).build();
 ```
