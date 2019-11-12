@@ -4,7 +4,7 @@ The ProximaX Sirius Catapult Chain Java SDK is a Java library for interacting wi
 
 ## Use the library ##
 
-Latest version of the library is **0.5.0** (latest snapshot release from master is **0.6.0-SNAPSHOT**)
+Latest version of the library is **0.6.0** (latest snapshot release from master is **0.6.1-SNAPSHOT**)
 
 This library requires use of Java8. Releases are published to 
 * releases are published to [Maven Central](https://search.maven.org/search?q=a:java-xpx-chain-sdk) 
