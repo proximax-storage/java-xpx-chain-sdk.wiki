@@ -31,7 +31,7 @@ When working with network currency or harvest currency use MosaicFactory instanc
       api.networkCurrencyMosaic().create(BigDecimal.valueOf(1.5));
       api.networkCurrencyMosaic().createAbsolute(BigInteger.valueOf(1500000));
       api.networkHarvestMosaic().create(BigDecimal.valueOf(1.5));
-      api.networkCurrencyMosaic().createAbsolute(BigInteger.valueOf(1500));
+      api.networkHarvestMosaic().createAbsolute(BigInteger.valueOf(1500));
 ```
 It is possible to specify non-default Mosaic Factory in BlockchainApi constructor
 ```java
