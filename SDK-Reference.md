@@ -6,6 +6,8 @@ See also [JavaDoc](https://proximax-storage.github.io/java-xpx-chain-sdk/javadoc
 
 SDK provides notion of `BlockchainAPI` which is then used to create instances of all the services provided by the blockchain.
 
+### Sample service retrieval
+
 Here is example how to create some of the services
 ```java
 // create instance of the API
@@ -19,12 +21,15 @@ TransactionRepository transactionRepo = api.createTransactionRepository();
 Listener listener = api.createListener();
 ```
 
+### Explicit network type
 It is also possible to create instance directly specifying the `NetworkType` and then make sure it matches network type declared by the network as follows (using Apache `commons-lang3`)
 ```java
 BlockchainApi api = new BlockchainApi(new URL("http://localhost:3000"), NetworkType.MAIN_NET);
 Validate.isTrue(api.isNetworkTypeValid());
 ```
 Note that the `isNetworkTypeValid()` method also loads the network type if it was not already lazy-loaded or specified in constructor.
+
+### Network and Harvesting currencies
 
 When working with network currency or harvest currency use MosaicFactory instances provided by the API
 ```java
