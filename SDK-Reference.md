@@ -26,6 +26,18 @@ Validate.isTrue(api.isNetworkTypeValid());
 ```
 Note that the `isNetworkTypeValid()` method also loads the network type if it was not already lazy-loaded or specified in constructor.
 
+When working with network currency or harvest currency use MosaicFactory instances provided by the API
+```java
+      api.networkCurrencyMosaic().create(BigDecimal.valueOf(1.5));
+      api.networkCurrencyMosaic().createAbsolute(BigInteger.valueOf(1500000));
+      api.networkHarvestMosaic().create(BigDecimal.valueOf(1.5));
+      api.networkCurrencyMosaic().createAbsolute(BigInteger.valueOf(1500));
+```
+It is possible to specify non-default Mosaic Factory in BlockchainApi constructor
+```java
+BlockchainApi api = new BlockchainApi(new URL("http://localhost:3000"), NetworkType.MAIN_NET, currencyFactory, harvestFactory);
+```
+
 ## Transaction builders
 
 BlockchainApi provides `transact()` method which returns instance of `TransactionBuilderFactory`. See [[Transaction builders]] for complete reference.
