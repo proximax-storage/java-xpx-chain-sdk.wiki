@@ -73,6 +73,12 @@ Lock funds is mandatory for aggregate bonded transaction. Example below uses con
       LockFundsTransaction lock = transact.lockFunds()
             .forAggregate(BigInteger.valueOf(480), signedTransaction).build();
 ```
+When non-default netowrk currency is used then specify the mosaic factory for the network currency
+
+```java
+      LockFundsTransaction lock = transact.lockFunds()
+            .forAggregate(NetworkCurrencyMosaic.FACTORY, BigInteger.valueOf(480), signedTransaction).build();
+```
 
 It is also possible to manually define the lock
 
