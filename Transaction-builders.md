@@ -42,7 +42,9 @@ Account properties (or account restrictions) provide means to allow or block spe
             .allowed(Arrays.asList(AccountPropertyModification.add(allowedTransType))).build();
 ```
 
-### aggregateComplete
+### Aggregate transactions
+
+#### aggregateComplete
 
 Aggregate complete transaction allows several inner transactions to be announced as single transaction to the network. Aggregate complete transaction requires all co-signatures to be available at the time of announcement to the network. It is not required to lock funds prior to the announcement.
 
@@ -54,7 +56,7 @@ Aggregate complete transaction allows several inner transactions to be announced
             .build();
 ```
 
-### aggregateBonded
+#### aggregateBonded
 
 Aggregate bonded transaction allows several inner transactions to be announced as single transaction to the network. Aggregate bonded transaction assumes that cosignatories will provide their co-signatures after transaction announcement. It is required to lock funds for this transaction before transaction announcement.
 
@@ -63,6 +65,21 @@ Aggregate bonded transaction allows several inner transactions to be announced a
             .innerTransactions(aliceToBob.toAggregate(alice.getPublicAccount()),
                   bobToAlice.toAggregate(bob.getPublicAccount()))
             .build();
+```
+
+#### Inner transactions
+
+Inner transactions require signer to be specified (that identifies for example which account is the transfer made from). This can be done either via `toAggregate` method call as shown in examples above or you can use transaction builders and specify `signer` directly when transaction is instantiated.
+
+```java
+      TransactionBuilderFactory fac = api.transact();
+
+      AggregateTransaction aggregateTx = fac.aggregateComplete().innerTransactions(
+            // set signer directly
+            fac.transfer().mosaics(amount).to(alice).signer(bob).build(),
+            // use toAggregate
+            fac.transfer().mosaics(amount).to(bob).signer(alice).build()
+          ).build();
 ```
 
 ### lockFunds
