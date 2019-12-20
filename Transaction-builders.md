@@ -272,6 +272,7 @@ Trasfer mosaic and/or a message to recipient account.
 ### exchangeAdd, exchangeRemove, exchangeOffer
 
 Exchange functionality is based on adding offer and then other people making offers to fulfill the standing offer. it is also possible to remove the offer.
+
 **NOTICE** that amount and cost are specified in the absolute values (e.g. 1 token with divisibility 6 is represented as `1_000_000`)
 
 ```java
