@@ -29,4 +29,4 @@ See [[Development]] page for details on how to build the library and verify that
 
 Project is licensed under Apache License Version 2.0. See [LICENSE](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/LICENSE) file for details.
 
-<p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
+<p align="right"><i><sub>Copyright (c) 2020 ProximaX Limited</sub></i></p>
