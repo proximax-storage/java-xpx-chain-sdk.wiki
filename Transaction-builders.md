@@ -263,10 +263,26 @@ Secret lock and secret proof are typically used for cross-chain swaps. Cross-cha
 
 ### transfer
 
-Trasfer mosaic and/or a message to recipient account.
+Trasfer mosaic and/or a message (see below details for plain-text and secure message) to recipient account.
 
 ```java
       TransferTransaction transfer = transact.transfer().mosaics(amount).to(recipient).message(message).build();
+```
+
+#### plaintext message
+
+```java
+     PlainMessage message = new PlainMessage("java SDK plain message test");
+```
+
+#### secure message
+
+Secure message is encrypted by private key of sender and public key of recipient
+
+```java
+      SecureMessage message = SecureMessage.create(senderAccount.getKeyPair().getPrivateKey(),
+            recipientAccount.getKeyPair().getPublicKey(),
+            "java SDK secure message");
 ```
 
 ### exchangeAdd, exchangeRemove, exchangeOffer
