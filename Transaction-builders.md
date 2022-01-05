@@ -134,43 +134,23 @@ Blockchain upgrade defines which node version can participate in harvesting.
             .build();
 ```
 
-### modifyContract
-
-Contracts are defined by their content hash and duration. Contract binds 3 groups of accounts
-* customers
-* executors
-* verifiers
-
-```java
-      ModifyContractTransaction trans = transact.contract()
-            .init(contentHash, BigInteger.valueOf(100l))
-            .customersModifications(MultisigCosignatoryModification.add(customer.getPublicAccount()))
-            .executorsModifications(MultisigCosignatoryModification.add(executor1.getPublicAccount()),
-                  MultisigCosignatoryModification.add(executor2.getPublicAccount()))
-            .verifiersModifications(MultisigCosignatoryModification.add(validator1.getPublicAccount()),
-                  MultisigCosignatoryModification.add(validator2.getPublicAccount()))
-            .build();
-```
-
 ### modifyMetadata
 
-Metadata allow key-value pairs to be added to mosaics, namespaces and addresses.
+Metadata can be attached to mosaics, namespaces and account.
 
 ```java
-      // add metaKey->metaValue pair to the address metadata
-      ModifyMetadataTransaction addToAddress = transact.modifyMetadata()
-            .forAddress(address)
-            .modifications(MetadataModification.add("metaKey", "metaValue"))
+      // old value will be leave empty if the metadata was newly initialized 
+      // modify account metadata
+     AccountMetadataTransaction accountMetadataTransaction = transact.accountMetadata()
+            .create(seedAccount.getPublicAccount(), test_name, test_value, "")
             .build();
-      // add metaKey->metaValue pair to the namespace metadata
-      ModifyMetadataTransaction addToNamespace = transact.modifyMetadata()
-            .forNamespace(namespaceId)
-            .modifications(MetadataModification.add("metaKey", "metaValue"))
+      // modify namespace metadata
+     NamespaceMetadataTransaction namespaceMetadataTransaction = transact.namespaceMetadata()
+            .create(seedAccount.getPublicAccount(),registerNamespaceTransaction.getNamespaceId(), test_name, test_value, "")
             .build();
-      // add metaKey->metaValue pair to the mosaic metadata
-      ModifyMetadataTransaction addToMosaic = transact.modifyMetadata()
-            .forMosaic(id)
-            .modifications(MetadataModification.add("metaKey", "metaValue"))
+      // modify namespace metadata
+      MosaicMetadataTransaction mosaicMetadataTransaction = transact.mosaicMetadata()
+            .create(seedAccount.getPublicAccount(), mosaicDefinition.getMosaicId(), test_name, test_value, "")
             .build();
 ```
 
