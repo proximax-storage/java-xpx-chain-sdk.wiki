@@ -82,7 +82,7 @@ Inner transactions require signer to be specified (that identifies for example w
           ).build();
 ```
 ### Alias transactions
-### aliasAddress, aliasMosaic
+#### aliasAddress, aliasMosaic
 
 Namespace can be used instead of address or mosaic when there is alias defined accordingly.
 
@@ -112,7 +112,7 @@ Blockchain upgrade defines which node version can participate in harvesting.
             .build();
 ```
 ### Exchange transactions
-### exchangeAdd, exchangeRemove, exchangeOffer
+#### exchangeAdd, exchangeRemove, exchangeOffer
 
 Exchange functionality is based on adding offer and then other people making offers to fulfill the standing offer. it is also possible to remove the offer.
 
@@ -159,17 +159,24 @@ It is also possible to manually define the lock
 ### modifyMetadata
 
 Metadata can be attached to mosaics, namespaces and account.
-
+#### Account Metadata
 ```java
       // old value will be leave empty if the metadata was newly initialized 
       // modify account metadata
      AccountMetadataTransaction accountMetadataTransaction = transact.accountMetadata()
             .create(seedAccount.getPublicAccount(), test_name, test_value, "")
             .build();
+```
+
+#### Namespace Metadata 
+```java
       // modify namespace metadata
      NamespaceMetadataTransaction namespaceMetadataTransaction = transact.namespaceMetadata()
             .create(seedAccount.getPublicAccount(),registerNamespaceTransaction.getNamespaceId(), test_name, test_value, "")
             .build();
+```
+#### Mosaic Metadata
+```java
       // modify namespace metadata
       MosaicMetadataTransaction mosaicMetadataTransaction = transact.mosaicMetadata()
             .create(seedAccount.getPublicAccount(), mosaicDefinition.getMosaicId(), test_name, test_value, "")
