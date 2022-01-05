@@ -82,28 +82,6 @@ Inner transactions require signer to be specified (that identifies for example w
           ).build();
 ```
 
-### lockFunds
-
-Lock funds is mandatory for aggregate bonded transaction. Example below uses convenience method `forAggregate` which locks 10 network currency for specified `signedTransaction` for aggregate transaction.
-
-```java
-      LockFundsTransaction lock = transact.lockFunds()
-            .forAggregate(BigInteger.valueOf(480), signedTransaction).build();
-```
-When non-default netowrk currency is used then specify the mosaic factory for the network currency
-
-```java
-      LockFundsTransaction lock = transact.lockFunds()
-            .forAggregate(NetworkCurrencyMosaic.FACTORY, BigInteger.valueOf(480), signedTransaction).build();
-```
-
-It is also possible to manually define the lock
-
-```java
-      LockFundsTransaction lock = transact.lockFunds().mosaic(NetworkCurrencyMosaic.TEN)
-            .duration(BigInteger.valueOf(480)).signedTransaction(signedTransaction).build();
-```
-
 ### aliasAddress, aliasMosaic
 
 Namespace can be used instead of address or mosaic when there is alias defined accordingly.
@@ -132,6 +110,28 @@ Blockchain upgrade defines which node version can participate in harvesting.
 ```java
       BlockchainUpgradeTransaction trans = transact.blockchainUpgrade().upgradePeriod(upgradePeriod).newVersion(version)
             .build();
+```
+
+### lockFunds
+
+Lock funds is mandatory for aggregate bonded transaction. Example below uses convenience method `forAggregate` which locks 10 network currency for specified `signedTransaction` for aggregate transaction.
+
+```java
+      LockFundsTransaction lock = transact.lockFunds()
+            .forAggregate(BigInteger.valueOf(480), signedTransaction).build();
+```
+When non-default netowrk currency is used then specify the mosaic factory for the network currency
+
+```java
+      LockFundsTransaction lock = transact.lockFunds()
+            .forAggregate(NetworkCurrencyMosaic.FACTORY, BigInteger.valueOf(480), signedTransaction).build();
+```
+
+It is also possible to manually define the lock
+
+```java
+      LockFundsTransaction lock = transact.lockFunds().mosaic(NetworkCurrencyMosaic.TEN)
+            .duration(BigInteger.valueOf(480)).signedTransaction(signedTransaction).build();
 ```
 
 ### modifyMetadata
