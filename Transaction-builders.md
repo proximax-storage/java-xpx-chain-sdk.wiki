@@ -195,24 +195,6 @@ Metadata can be attached to mosaics, namespaces and account.
             .create(seedAccount.getPublicAccount(), test_name, test_value, "")
             .build();
 ```
-### Mosaic Levy
-
-Create or modify levy of a mosaic
-#### Modify Mosaic Levy
-
-```java
-     ModifyMosaicLevyTransaction mosaicLevyTransaction = transact.modifyMosaicLevy()
-            .create(levy, mosaicDefinition.getMosaicId())
-            .build();
-```
-
-#### Remove Mosaic Levy
-
-```java
-     RemoveMosaicLevyTransaction removeMosaicLevyTransaction = transact.removeMosaicLevy()
-            .create(mosaicId)
-            .build();
-```
 
 #### Namespace Metadata 
 
@@ -229,6 +211,25 @@ Create or modify levy of a mosaic
       // modify namespace metadata
       MosaicMetadataTransaction mosaicMetadataTransaction = transact.mosaicMetadata()
             .create(seedAccount.getPublicAccount(), mosaicDefinition.getMosaicId(), test_name, test_value, "")
+            .build();
+```
+
+### Mosaic Levy
+
+Create or modify levy of a mosaic
+#### Modify Mosaic Levy
+
+```java
+     ModifyMosaicLevyTransaction mosaicLevyTransaction = transact.modifyMosaicLevy()
+            .create(levy, mosaicDefinition.getMosaicId())
+            .build();
+```
+
+#### Remove Mosaic Levy
+
+```java
+     RemoveMosaicLevyTransaction removeMosaicLevyTransaction = transact.removeMosaicLevy()
+            .create(mosaicId)
             .build();
 ```
 
