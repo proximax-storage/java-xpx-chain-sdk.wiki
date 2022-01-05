@@ -81,7 +81,7 @@ Inner transactions require signer to be specified (that identifies for example w
             fac.transfer().mosaics(amount).to(bob).signer(alice).build()
           ).build();
 ```
-
+### Alias transactions
 ### aliasAddress, aliasMosaic
 
 Namespace can be used instead of address or mosaic when there is alias defined accordingly.
@@ -111,7 +111,7 @@ Blockchain upgrade defines which node version can participate in harvesting.
       BlockchainUpgradeTransaction trans = transact.blockchainUpgrade().upgradePeriod(upgradePeriod).newVersion(version)
             .build();
 ```
-
+### Exchange transactions
 ### exchangeAdd, exchangeRemove, exchangeOffer
 
 Exchange functionality is based on adding offer and then other people making offers to fulfill the standing offer. it is also possible to remove the offer.
