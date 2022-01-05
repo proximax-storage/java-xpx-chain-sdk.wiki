@@ -82,15 +82,19 @@ Inner transactions require signer to be specified (that identifies for example w
           ).build();
 ```
 ### Alias transactions
-#### aliasAddress, aliasMosaic
+
 
 Namespace can be used instead of address or mosaic when there is alias defined accordingly.
+#### Alias Address
+```java
+      // create alias for account address using accNamespaceId
+      AliasTransaction alias = transact.aliasAddress().link(account.getAddress()).namespaceId(accNamespaceId).build();
+```
 
+####Alias Mosaic
 ```java
       // create alias for mosaicId using mosaNamespaceId
       AliasTransaction alias = transact.aliasMosaic().link(mosaicId).namespaceId(mosaNamespaceId).build();
-      // create alias for account address using accNamespaceId
-      AliasTransaction alias = transact.aliasAddress().link(account.getAddress()).namespaceId(accNamespaceId).build();
 ```
 
 ### blockchainConfig
@@ -112,23 +116,28 @@ Blockchain upgrade defines which node version can participate in harvesting.
             .build();
 ```
 ### Exchange transactions
-#### exchangeAdd, exchangeRemove, exchangeOffer
 
 Exchange functionality is based on adding offer and then other people making offers to fulfill the standing offer. it is also possible to remove the offer.
 
 **NOTICE** that amount and cost are specified in the absolute values (e.g. 1 token with divisibility 6 is represented as `1_000_000`)
-
+#### Exchange Add
 ```java
          // try to purchase 1000 of EXCHANGED_MOSAIC_ID for 500 XPX
          AddExchangeOffer addOffer = new AddExchangeOffer(EXCHANGED_MOSAIC_ID, BigInteger.valueOf(1000),
                BigInteger.valueOf(500), ExchangeOfferType.BUY, BigInteger.valueOf(1000));
          ExchangeOfferAddTransaction addTrans = transact.exchangeAdd().offers(addOffer).build();
+```
 
+#### Exchange Offer
+```java
          // offer for 500 of EXCHANGED_MOSAIC_ID does not fulfill the standing offer
          ExchangeOffer offer = new ExchangeOffer(EXCHANGED_MOSAIC_ID, BigInteger.valueOf(500),
                BigInteger.valueOf(250), ExchangeOfferType.BUY, simpleAccount.getPublicAccount());
          ExchangeOfferTransaction offerTrans = transact.exchangeOffer().offers(offer).build();
+```
 
+#### Exchange Remove
+```java
          // remove the offer
          RemoveExchangeOffer removeOffer = new RemoveExchangeOffer(EXCHANGED_MOSAIC_ID, ExchangeOfferType.BUY);
          ExchangeOfferRemoveTransaction removeTrans = transact.exchangeRemove().offers(removeOffer).build();
@@ -156,7 +165,7 @@ It is also possible to manually define the lock
             .duration(BigInteger.valueOf(480)).signedTransaction(signedTransaction).build();
 ```
 
-### modifyMetadata
+### Modify Metadata
 
 Metadata can be attached to mosaics, namespaces and account.
 #### Account Metadata
