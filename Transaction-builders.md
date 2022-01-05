@@ -38,11 +38,14 @@ Account properties (or account restrictions) provide means to allow or block spe
 ```
 
 #### Account Property Mosaic
+```java
       // add mosaic to allowed. NOTE this blacklists everything else
       ModifyAccountPropertyTransaction<UInt64Id> trans = transact.accountPropMosaic()
             .allowed(Arrays.asList(AccountPropertyModification.add(allowedMosaic))).build();
 ```
+
 #### Account Property Entity Type
+```java
       // add entity type to allowed. NOTE this blacklists everything else
       ModifyAccountPropertyTransaction<EntityType> trans = transact.accountPropEntityType()
             .allowed(Arrays.asList(AccountPropertyModification.add(allowedTransType))).build();
