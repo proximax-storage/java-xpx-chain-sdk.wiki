@@ -233,7 +233,7 @@ Create or modify levy of a mosaic
             .build();
 ```
 
-### mosaicDefinition
+### Mosaic Definition
 
 Create transaction to create new mosaic.
 
@@ -244,7 +244,7 @@ Create transaction to create new mosaic.
             .build()
 ```
 
-### mosaicSupplyChange
+### Mosaic Supply Change
 
 Change supply of a mosaic. Use convenicence methods `increase` and `decrease`
 
@@ -259,7 +259,7 @@ Change supply of a mosaic. Use convenicence methods `increase` and `decrease`
             .build()
 ```
 
-### multisigModification
+### Multisig Modification
 
 ```java
       // add 1 required approval for transactions
@@ -280,7 +280,7 @@ Change supply of a mosaic. Use convenicence methods `increase` and `decrease`
             .build();
 ```
 
-### registerNamespace
+### Register Namespace
 
 Transaction to register new namespace. Namespaces are either root or sub-namespaces creating hierarchy. Root namespace requires duration to be specified. Sub-namespaces are valid as long as root namespace is valid.
 
@@ -296,9 +296,11 @@ Transaction to register new namespace. Namespaces are either root or sub-namespa
             .build();
 ```
 
-### secretLock, secretProof
+### Secret Hash  
 
 Secret lock and secret proof are typically used for cross-chain swaps. Cross-chain swap is realized by 2 lock-proof pairs. Be careful to set up lock durations so that both parties have time to provide proofs.
+
+#### Secret Lock
 
 ```java
       // lock funds as specified
@@ -313,6 +315,11 @@ Secret lock and secret proof are typically used for cross-chain swaps. Cross-cha
             .recipient(recipientAddress)
             .build();
       // release locked funds to recipient by providing the proof
+```
+
+#### Secret Proof
+
+```java
       SecretProofTransaction secretProoftx = transact.secretProof()
             .secret(hashType, secretHash)
             .proof(secret)
@@ -322,7 +329,7 @@ Secret lock and secret proof are typically used for cross-chain swaps. Cross-cha
 
 ### transfer
 
-Trasfer mosaic and/or a message (see below details for plain-text and secure message) to recipient account.
+Transfer mosaic and/or a message (see below details for plain-text and secure message) to recipient account.
 
 ```java
       TransferTransaction transfer = transact.transfer().mosaics(amount).to(recipient).message(message).build();
