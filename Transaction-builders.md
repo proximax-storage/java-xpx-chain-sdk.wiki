@@ -30,6 +30,7 @@ AccountLinkTransaction link = transact.accountLink().link(publicAccount).build()
 Account properties (or account restrictions) provide means to allow or block specified addresses, entity (transaction) types or mosaics. 
 
 #### Account Property Address
+
 ```java
       // add address to list of blocked addresses
       ModifyAccountPropertyTransaction<Address> trans = transact.accountPropAddress()
@@ -38,6 +39,7 @@ Account properties (or account restrictions) provide means to allow or block spe
 ```
 
 #### Account Property Mosaic
+
 ```java
       // add mosaic to allowed. NOTE this blacklists everything else
       ModifyAccountPropertyTransaction<UInt64Id> trans = transact.accountPropMosaic()
@@ -45,6 +47,7 @@ Account properties (or account restrictions) provide means to allow or block spe
 ```
 
 #### Account Property Entity Type
+
 ```java
       // add entity type to allowed. NOTE this blacklists everything else
       ModifyAccountPropertyTransaction<EntityType> trans = transact.accountPropEntityType()
@@ -90,23 +93,25 @@ Inner transactions require signer to be specified (that identifies for example w
             fac.transfer().mosaics(amount).to(bob).signer(alice).build()
           ).build();
 ```
-### Alias transactions
 
+### Alias transactions
 
 Namespace can be used instead of address or mosaic when there is alias defined accordingly.
 #### Alias Address
+
 ```java
       // create alias for account address using accNamespaceId
       AliasTransaction alias = transact.aliasAddress().link(account.getAddress()).namespaceId(accNamespaceId).build();
 ```
 
 ####Alias Mosaic
+
 ```java
       // create alias for mosaicId using mosaNamespaceId
       AliasTransaction alias = transact.aliasMosaic().link(mosaicId).namespaceId(mosaNamespaceId).build();
 ```
 
-### blockchainConfig
+### Blockchain Config
 
 Blockchain configuration can be changed when signed by the nemesis account.
 
@@ -116,7 +121,7 @@ Blockchain configuration can be changed when signed by the nemesis account.
             .blockchainConfig(conf).supportedEntityVersions(entities).build();
 ```
 
-### blockchainUpgrade
+### Blockchain Upgrade
 
 Blockchain upgrade defines which node version can participate in harvesting.
 
@@ -124,12 +129,14 @@ Blockchain upgrade defines which node version can participate in harvesting.
       BlockchainUpgradeTransaction trans = transact.blockchainUpgrade().upgradePeriod(upgradePeriod).newVersion(version)
             .build();
 ```
+
 ### Exchange transactions
 
 Exchange functionality is based on adding offer and then other people making offers to fulfill the standing offer. it is also possible to remove the offer.
 
 **NOTICE** that amount and cost are specified in the absolute values (e.g. 1 token with divisibility 6 is represented as `1_000_000`)
 #### Exchange Add
+
 ```java
          // try to purchase 1000 of EXCHANGED_MOSAIC_ID for 500 XPX
          AddExchangeOffer addOffer = new AddExchangeOffer(EXCHANGED_MOSAIC_ID, BigInteger.valueOf(1000),
@@ -138,6 +145,7 @@ Exchange functionality is based on adding offer and then other people making off
 ```
 
 #### Exchange Offer
+
 ```java
          // offer for 500 of EXCHANGED_MOSAIC_ID does not fulfill the standing offer
          ExchangeOffer offer = new ExchangeOffer(EXCHANGED_MOSAIC_ID, BigInteger.valueOf(500),
@@ -146,13 +154,14 @@ Exchange functionality is based on adding offer and then other people making off
 ```
 
 #### Exchange Remove
+
 ```java
          // remove the offer
          RemoveExchangeOffer removeOffer = new RemoveExchangeOffer(EXCHANGED_MOSAIC_ID, ExchangeOfferType.BUY);
          ExchangeOfferRemoveTransaction removeTrans = transact.exchangeRemove().offers(removeOffer).build();
 ```
 
-### lockFunds
+### Lock Funds
 
 Lock funds is mandatory for aggregate bonded transaction. Example below uses convenience method `forAggregate` which locks 10 network currency for specified `signedTransaction` for aggregate transaction.
 
@@ -160,7 +169,7 @@ Lock funds is mandatory for aggregate bonded transaction. Example below uses con
       LockFundsTransaction lock = transact.lockFunds()
             .forAggregate(BigInteger.valueOf(480), signedTransaction).build();
 ```
-When non-default netowrk currency is used then specify the mosaic factory for the network currency
+When non-default network currency is used then specify the mosaic factory for the network currency
 
 ```java
       LockFundsTransaction lock = transact.lockFunds()
@@ -178,6 +187,7 @@ It is also possible to manually define the lock
 
 Metadata can be attached to mosaics, namespaces and account.
 #### Account Metadata
+
 ```java
       // old value will be leave empty if the metadata was newly initialized 
       // modify account metadata
@@ -185,15 +195,36 @@ Metadata can be attached to mosaics, namespaces and account.
             .create(seedAccount.getPublicAccount(), test_name, test_value, "")
             .build();
 ```
+### Mosaic Levy
+
+Create or modify levy of a mosaic
+#### Modify Mosaic Levy
+
+```java
+     ModifyMosaicLevyTransaction mosaicLevyTransaction = transact.modifyMosaicLevy()
+            .create(levy, mosaicDefinition.getMosaicId())
+            .build();
+```
+
+#### Remove Mosaic Levy
+
+```java
+     RemoveMosaicLevyTransaction removeMosaicLevyTransaction = transact.removeMosaicLevy()
+            .create(mosaicId)
+            .build();
+```
 
 #### Namespace Metadata 
+
 ```java
       // modify namespace metadata
      NamespaceMetadataTransaction namespaceMetadataTransaction = transact.namespaceMetadata()
             .create(seedAccount.getPublicAccount(),registerNamespaceTransaction.getNamespaceId(), test_name, test_value, "")
             .build();
 ```
+
 #### Mosaic Metadata
+
 ```java
       // modify namespace metadata
       MosaicMetadataTransaction mosaicMetadataTransaction = transact.mosaicMetadata()
