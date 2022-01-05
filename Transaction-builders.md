@@ -25,18 +25,24 @@ AccountLinkTransaction unlink = transact.accountLink().unlink(publicAccount).bui
 AccountLinkTransaction link = transact.accountLink().link(publicAccount).build();
 ```
 
-### accountPropAddress, accountPropEntityType, accountPropMosaic
+### Account Properties
 
 Account properties (or account restrictions) provide means to allow or block specified addresses, entity (transaction) types or mosaics. 
 
+#### Account Property Address
 ```java
       // add address to list of blocked addresses
       ModifyAccountPropertyTransaction<Address> trans = transact.accountPropAddress()
             .blocked(Arrays.asList(AccountPropertyModification.add(blocked.getAddress())))
             .build();
+```
+
+#### Account Property Mosaic
       // add mosaic to allowed. NOTE this blacklists everything else
       ModifyAccountPropertyTransaction<UInt64Id> trans = transact.accountPropMosaic()
             .allowed(Arrays.asList(AccountPropertyModification.add(allowedMosaic))).build();
+```
+#### Account Property Entity Type
       // add entity type to allowed. NOTE this blacklists everything else
       ModifyAccountPropertyTransaction<EntityType> trans = transact.accountPropEntityType()
             .allowed(Arrays.asList(AccountPropertyModification.add(allowedTransType))).build();
