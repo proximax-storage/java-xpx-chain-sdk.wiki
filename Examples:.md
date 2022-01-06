@@ -32,7 +32,7 @@ See [TransactionHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk
 
 See [AccountHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAccountTest.java#L41)
 
-## Blockchain
+### Get Blockchain Info
 
 `BlockchainHttp` allows caller to query for
 
@@ -47,7 +47,7 @@ See [AccountHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blo
 
 See [BlockchainHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java#L32)
 
-## Metadata
+### Get Metadata Info
 
 Metadata allow tagging of Accounts, Mosaics and Namespaces with a key-value pairs of data. This can be used for purposes like blacklisting. 
 
@@ -59,7 +59,7 @@ Metadata allow tagging of Accounts, Mosaics and Namespaces with a key-value pair
 
 See [MetadataHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMetadataTest.java#L58)
 
-## Mosaics
+### Get Mosaics Info
 
 Mosaics represent tokens on the network.
 
@@ -70,13 +70,8 @@ Mosaics represent tokens on the network.
 
 See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java#L52)
 
-## Multi-signature accounts
 
-Multi-signature account requires or allows multiple signatories to make transfers from the account.
-
-See [E2EMultisigTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMultisigTest.java#L49)
-
-## Namespaces
+### Get Namespaces Info
 
 Namespaces are similar to domain names. Root namespace (similar to top-level domain) can be declared with several sub-namespaces.
 
@@ -84,18 +79,10 @@ Namespaces are similar to domain names. Root namespace (similar to top-level dom
 
 See [E2ENamespaceTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ENamespaceTest.java#L51)
 
-## Secret lock and Proof
-
-Secret Lock and Proof allow exchange of secret between parties. This can be used for cross-chain swaps.
-
-See [E2ESecretTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ESecretTest.java#L49)
-
-## Transfers
-
-Transfer transaction can deliver specified amount of mosaic and message to recipient account. Message can be plain-text or secure. Secure message can be decoded only with knowledge of recipient's private key.
+## Get Lock Info
 
 
-See [E2ETransferTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ETransferTest.java#L53)
+
 
 Transaction builders are created by a factory retrieved by `BlockchainApi#transact()` call. Factory provides means to initialize defaults for transaction attributes which usually are used with default values
 * transaction deadline millis - no default. Specifies number of milliseconds after builder `build()` method invocation as a transaction deadline
@@ -228,7 +215,7 @@ Blockchain upgrade defines which node version can participate in harvesting.
       BlockchainUpgradeTransaction trans = transact.blockchainUpgrade().upgradePeriod(upgradePeriod).newVersion(version)
             .build();
 ```
-
+See [BlockchainHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java#L32)
 ### Exchange transactions
 
 Exchange functionality is based on adding offer and then other people making offers to fulfill the standing offer. it is also possible to remove the offer.
@@ -281,6 +268,9 @@ It is also possible to manually define the lock
       LockFundsTransaction lock = transact.lockFunds().mosaic(NetworkCurrencyMosaic.TEN)
             .duration(BigInteger.valueOf(480)).signedTransaction(signedTransaction).build();
 ```
+Secret Lock and Proof allow exchange of secret between parties. This can be used for cross-chain swaps.
+
+See [E2ESecretTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ESecretTest.java#L49)
 
 ### Modify Metadata
 
@@ -428,6 +418,8 @@ Secret lock and secret proof are typically used for cross-chain swaps. Cross-cha
 
 ### Transfer
 
+Transfer transaction can deliver specified amount of mosaic and message to recipient account. Message can be plain-text or secure. Secure message can be decoded only with knowledge of recipient's private key.
+
 Transfer mosaic and/or a message (see below details for plain-text and secure message) to recipient account.
 
 ```java
@@ -450,7 +442,6 @@ Secure message is encrypted by private key of sender and public key of recipient
             "java SDK secure message");
 ```
 
-
-
+See [E2ETransferTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ETransferTest.java#L53)
 
 <p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
