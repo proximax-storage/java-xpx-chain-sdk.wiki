@@ -80,7 +80,7 @@ Mosaics represent tokens on the network.
 * Get mosaic levy information by mosaic ID
 * Get mosaic rich list by mosaic ID
 
-See [MetadataHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/MetadataHttpTest.java)
+See [MosaicHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/MosaicHttpTest.java)
 
 ### Get Namespaces Info
 
