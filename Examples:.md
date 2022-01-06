@@ -4,7 +4,7 @@
 
 See [E2ETransferTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ETransferTest.java#L148) or any other test that submits requests to change something.
 
-## * Get Accounts Info
+* ## Get Accounts Info
 
 `AccountHttp` allows caller to query for
 
