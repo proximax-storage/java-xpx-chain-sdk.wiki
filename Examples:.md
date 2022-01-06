@@ -4,13 +4,13 @@
 
 `TransactionHttp` allows caller to announce signed transactions to the network via method `announce`. This is how all transactions are submitted.
 
-* Get Transaction Information by Transaction ID or Hash
-* Get Transaction Information by Transaction ID or Hash and Group
-* Get Transactions information by Group
-* Get Transactions Information by Transaction IDs or hashes and Groups
-* Get Transaction Status by Transaction Hash or ID
-* Get Transactions Statuses by Transactions Hashes or IDs
-* Search Transactions by query params
+* Get transaction information by Transaction ID or Hash
+* Get transaction information by Transaction ID or Hash and Group
+* Get transactions information by Group
+* Get transactions information by Transaction IDs or hashes and Groups
+* Get transaction status by Transaction Hash or ID
+* Get transactions statuses by Transactions Hashes or IDs
+* Search transactions by query params
 
 See [TransactionHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/TransactionHttpTest.java) or any other test that submits requests to change something.
 
@@ -18,18 +18,18 @@ See [TransactionHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk
 
 `AccountHttp` allows caller to query for
 
-* get account information for an account
-* get account information for multiple accounts
-* get account names for multiple accounts.
-* get account properties for an account.
-* get account properties for multiple accounts. 
-* get confirmed transactions information. 
-* get incoming transactions information.
-* get outgoing transactions information. 
-* get partial transactions information.
-* get unconfirmed transactions information.
-* get multisig account information.
-* get multisig account graph information.
+* Get account information for an account
+* Get account information for multiple accounts
+* Get account names for multiple accounts.
+* Get account properties for an account.
+* Get account properties for multiple accounts. 
+* Get confirmed transactions information. 
+* Get incoming transactions information.
+* Get outgoing transactions information. 
+* Get partial transactions information.
+* Get unconfirmed transactions information.
+* Get multisig account information.
+* Get multisig account graph information.
 
 See [AccountHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/AccountHttpTest.java)
 
@@ -62,8 +62,8 @@ Metadata allow tagging of Accounts, Mosaics and Namespaces with a key-value pair
 
 `MetadataHttp` allows caller to query for metadata associated with account, mosaic or namespace
 
-* get metadata information by composite hash
-* get metadata information by list of composite hash
+* Get metadata information by composite hash
+* Get metadata information by list of composite hash
 * Search metadata information by query params
 
 See [MetadataHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/MetadataHttpTest.java)
@@ -246,7 +246,8 @@ Blockchain upgrade defines which node version can participate in harvesting.
       BlockchainUpgradeTransaction trans = transact.blockchainUpgrade().upgradePeriod(upgradePeriod).newVersion(version)
             .build();
 ```
-See [BlockchainHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java#L32)
+See [E2EBlockchainTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java)
+
 ### Exchange transactions
 
 Exchange functionality is based on adding offer and then other people making offers to fulfill the standing offer. it is also possible to remove the offer.
@@ -278,6 +279,8 @@ Exchange functionality is based on adding offer and then other people making off
          ExchangeOfferRemoveTransaction removeTrans = transact.exchangeRemove().offers(removeOffer).build();
 ```
 
+See [E2EExchangeTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EExchangeTest.java)
+
 ### Lock Funds
 
 Lock funds is mandatory for aggregate bonded transaction. Example below uses convenience method `forAggregate` which locks 10 network currency for specified `signedTransaction` for aggregate transaction.
@@ -300,8 +303,6 @@ It is also possible to manually define the lock
             .duration(BigInteger.valueOf(480)).signedTransaction(signedTransaction).build();
 ```
 
-See [E2ESecretTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ESecretTest.java#L49)
-
 ### Modify Metadata
 
 Metadata can be attached to mosaics, namespaces and account.
@@ -314,15 +315,7 @@ Metadata can be attached to mosaics, namespaces and account.
             .create(seedAccount.getPublicAccount(), test_name, test_value, "")
             .build();
 ```
-
-#### Namespace Metadata 
-
-```java
-      // modify namespace metadata
-     NamespaceMetadataTransaction namespaceMetadataTransaction = transact.namespaceMetadata()
-            .create(seedAccount.getPublicAccount(),registerNamespaceTransaction.getNamespaceId(), test_name, test_value, "")
-            .build();
-```
+See [E2EMetadataTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMetadataTest.java)
 
 #### Mosaic Metadata
 
@@ -332,6 +325,8 @@ Metadata can be attached to mosaics, namespaces and account.
             .create(seedAccount.getPublicAccount(), mosaicDefinition.getMosaicId(), test_name, test_value, "")
             .build();
 ```
+
+See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java)
 
 ### Mosaic Levy
 
@@ -343,6 +338,8 @@ Create or modify levy of a mosaic
             .create(levy, mosaicDefinition.getMosaicId())
             .build();
 ```
+
+See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java)
 
 #### Remove Mosaic Levy
 
@@ -362,6 +359,8 @@ Create transaction to create new mosaic.
             .init(nonce, id, new MosaicProperties(true, true, 6, Optional.of(BigInteger.valueOf(20))))
             .build()
 ```
+
+See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java)
 
 ### Mosaic Supply Change
 
@@ -399,6 +398,19 @@ Change supply of a mosaic. Use convenicence methods `increase` and `decrease`
             .build();
 ```
 
+See [E2EMultisigTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMultisigTest.java)
+
+#### Namespace Metadata 
+
+```java
+      // modify namespace metadata
+     NamespaceMetadataTransaction namespaceMetadataTransaction = transact.namespaceMetadata()
+            .create(seedAccount.getPublicAccount(),registerNamespaceTransaction.getNamespaceId(), test_name, test_value, "")
+            .build();
+```
+
+See [E2ENamespaceTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ENamespaceTest.java)
+
 ### Register Namespace
 
 Transaction to register new namespace. Namespaces are either root or sub-namespaces creating hierarchy. Root namespace requires duration to be specified. Sub-namespaces are valid as long as root namespace is valid.
@@ -414,6 +426,8 @@ Transaction to register new namespace. Namespaces are either root or sub-namespa
             .subNamespace(parentNsId, childName)
             .build();
 ```
+
+See [E2ENamespaceTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ENamespaceTest.java)
 
 ### Secret Hash  
 
@@ -445,6 +459,7 @@ Secret lock and secret proof are typically used for cross-chain swaps. Cross-cha
             .recipient(Recipient.from(recipientAddress))
             .build();
 ```
+See [E2ESecretTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ESecretTest.java)
 
 ### Transfer
 
@@ -472,6 +487,6 @@ Secure message is encrypted by private key of sender and public key of recipient
             "java SDK secure message");
 ```
 
-See [E2ETransferTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ETransferTest.java#L53)
+See [E2ETransferTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ETransferTest.java)
 
-<p align="right"><i><sub>Copyright (c) 2019 ProximaX Limited</sub></i></p>
+<p align="right"><i><sub>Copyright (c) 2022 ProximaX Limited</sub></i></p>
