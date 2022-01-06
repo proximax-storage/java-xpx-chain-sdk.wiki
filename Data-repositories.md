@@ -8,28 +8,35 @@ See [E2ETransferTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blo
 
 `AccountHttp` allows caller to query for
 
-* account information
-* incoming and outgoing transactions
+* get account information for an account. 
+* get account information for multiple accounts.
+* get account names for multiple accounts.
+* get account properties for an account.
+* get account properties for multiple accounts. 
+* get confirmed transactions information. 
+* get incoming transactions information.
+* get outgoing transactions information. 
+* get partial transactions information.
+* get unconfirmed transactions information.
+* get multisig account information.
+* get multisig account graph information.
 
-See [E2EAccountTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAccountTest.java#L41)
-
-## Alias
-
-It is possible to create Namespace aliases for Accounts and Mosaics. Once alias is created it is possible to use the Namespace and aliased object interchangeably.
-
-See [E2EAliasTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAliasTest.java#L58)
+See [AccountHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAccountTest.java#L41)
 
 ## Blockchain
 
 `BlockchainHttp` allows caller to query for
 
-* block information
-* block transactions
-* block height
-* blockchain score
-* blockchain storage
+* get block information by block height.
+* get block transactions by block height.
+* get block information by block height.
+* get block receipts by block height.
+* get block storage information.
+* get receipt merkle path by block height and receipt hash.
+* get transaction merkle path by block height and transaction hash.
+* get block height with limit by block height and block limit.
 
-See [E2EBlockchainTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java#L32)
+See [BlockchainHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java#L32)
 
 ## Metadata
 
@@ -37,13 +44,11 @@ Metadata allow tagging of Accounts, Mosaics and Namespaces with a key-value pair
 
 `MetadataHttp` allows caller to query for metadata associated with account, mosaic or namespace
 
-Metadata have following limitations
+* get metadata information by composite hash
+* get metadata information by list of composite hash
+* Search metadata information by query params
 
-* maximum `key` length is 128 characters
-* maximum `value` length is 1024 characters
-* maximum number of metadata key-value pairs is 10
-
-See [E2EMetadataTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMetadataTest.java#L58)
+See [MetadataHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMetadataTest.java#L58)
 
 ## Mosaics
 
