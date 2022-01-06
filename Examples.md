@@ -336,6 +336,15 @@ Metadata can be attached to mosaics, namespaces and account.
             .build();
 ```
 
+#### Namespace Metadata 
+
+```java
+      // modify namespace metadata
+     NamespaceMetadataTransaction namespaceMetadataTransaction = transact.namespaceMetadata()
+            .create(seedAccount.getPublicAccount(),registerNamespaceTransaction.getNamespaceId(), test_name, test_value, "")
+            .build();
+```
+
 See [E2EMetadataTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMetadataTest.java)
 
 ### Mosaic Levy
@@ -407,17 +416,6 @@ See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/
 ```
 
 See [E2EMultisigTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMultisigTest.java)
-
-#### Namespace Metadata 
-
-```java
-      // modify namespace metadata
-     NamespaceMetadataTransaction namespaceMetadataTransaction = transact.namespaceMetadata()
-            .create(seedAccount.getPublicAccount(),registerNamespaceTransaction.getNamespaceId(), test_name, test_value, "")
-            .build();
-```
-
-See [E2ENamespaceTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ENamespaceTest.java)
 
 ### Register Namespace
 
