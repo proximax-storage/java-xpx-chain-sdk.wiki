@@ -10,15 +10,16 @@
 * Get Transactions Information by Transaction IDs or hashes and Groups
 * Get Transaction Status by Transaction Hash or ID
 * Get Transactions Statuses by Transactions Hashes or IDs
+* Search Transactions by query params
 
-See [TransactionHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ETransferTest.java#L148) or any other test that submits requests to change something.
+See [TransactionHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/TransactionHttpTest.java) or any other test that submits requests to change something.
 
 ### Get Accounts Info
 
 `AccountHttp` allows caller to query for
 
-* get account information for an account. 
-* get account information for multiple accounts.
+* get account information for an account
+* get account information for multiple accounts
 * get account names for multiple accounts.
 * get account properties for an account.
 * get account properties for multiple accounts. 
@@ -30,7 +31,7 @@ See [TransactionHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk
 * get multisig account information.
 * get multisig account graph information.
 
-See [AccountHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAccountTest.java#L41)
+See [AccountHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/AccountHttpTest.java)
 
 ### Get Blockchain Info
 
@@ -45,7 +46,15 @@ See [AccountHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blo
 * get transaction merkle path by block height and transaction hash.
 * get block height with limit by block height and block limit.
 
-See [BlockchainHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java#L32)
+See [BlockchainHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/BlockchainHttpTest.java)
+
+### Get Exchange Info
+`ExchangeHttp` allows caller to query for
+* Get account exchanges from address
+* Get exchange offers by offer type and mosaic ID
+* Get exchange offer list
+
+See [ExchangeHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/ExchangeHttpTest.java)
 
 ### Get Metadata Info
 
@@ -57,7 +66,7 @@ Metadata allow tagging of Accounts, Mosaics and Namespaces with a key-value pair
 * get metadata information by list of composite hash
 * Search metadata information by query params
 
-See [MetadataHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMetadataTest.java#L58)
+See [MetadataHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/MetadataHttpTest.java)
 
 ### Get Mosaics Info
 
@@ -65,11 +74,13 @@ Mosaics represent tokens on the network.
 
 `MosaicHttp` allows caller to query for
 
-* mosaic information by mosaic ID
-* mosaic names defined as aliases for the mosaic
+* Get mosaic information by mosaic ID
+* Get mosaic information by list of mosaic ID
+* Get mosaic names defined as aliases for the mosaic
+* Get mosaic levy information by mosaic ID
+* Get mosaic rich list by mosaic ID
 
-See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java#L52)
-
+See [MetadataHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/MetadataHttpTest.java)
 
 ### Get Namespaces Info
 
@@ -77,19 +88,39 @@ Namespaces are similar to domain names. Root namespace (similar to top-level dom
 
 `NamespaceHttp` allow caller to query for namespace information. Namespaces are used to create aliases to mosaics and accounts.
 
-See [E2ENamespaceTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ENamespaceTest.java#L51)
+* Get namespace information by namespace Id
+* Get namespaces an account owns
+* Get readable names for a set of namespaces
+* Get namespace information by list of addresses
+
+See [NamespaceHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/NamespaceHttpTest.java#L51)
+
+
+### Get Network Info
+`NetworkHttp` allow caller to query for
+
+* Get network type info
+
+See [NetworkHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/NetworkHttpTest.java#L51)
 
 ## Get Lock Info
+Secret Lock and Proof allow exchange of secret between parties. This can be used for cross-chain swaps.
+
+* Get account lock hash by address or public key 
+* Get account lock secret by address or public Key 
+* Get composite hash by composite hash
+* Get lock hash by hash
+* Get secret hash by hash
+
+See [LockHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/LockHttpTest.java)
 
 
-
+## Transaction builders
 
 Transaction builders are created by a factory retrieved by `BlockchainApi#transact()` call. Factory provides means to initialize defaults for transaction attributes which usually are used with default values
 * transaction deadline millis - no default. Specifies number of milliseconds after builder `build()` method invocation as a transaction deadline
 * network type - default retrieved from `BlockchainApi`. Network type is constant for used network
 * fee calculation strategy - default is `MEDIUM`. Fee calculation strategy defines cost of a byte of transaction
-
-## Transaction builders
 
 Following are examples of use of transaction builders. Paragraph title matches method name on the `TransactionBuilderFactory` represented as transact object which is initialized for default deadline.
 
@@ -268,7 +299,6 @@ It is also possible to manually define the lock
       LockFundsTransaction lock = transact.lockFunds().mosaic(NetworkCurrencyMosaic.TEN)
             .duration(BigInteger.valueOf(480)).signedTransaction(signedTransaction).build();
 ```
-Secret Lock and Proof allow exchange of secret between parties. This can be used for cross-chain swaps.
 
 See [E2ESecretTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ESecretTest.java#L49)
 
