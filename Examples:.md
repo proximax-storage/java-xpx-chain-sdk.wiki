@@ -95,15 +95,16 @@ Namespaces are similar to domain names. Root namespace (similar to top-level dom
 
 See [NamespaceHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/NamespaceHttpTest.java#L51)
 
-
 ### Get Network Info
+
 `NetworkHttp` allow caller to query for
 
 * Get network type info
 
 See [NetworkHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/NetworkHttpTest.java#L51)
 
-## Get Lock Info
+### Get Lock Info
+
 Secret Lock and Proof allow exchange of secret between parties. This can be used for cross-chain swaps.
 
 * Get account lock hash by address or public key 
@@ -113,7 +114,6 @@ Secret Lock and Proof allow exchange of secret between parties. This can be used
 * Get secret hash by hash
 
 See [LockHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/LockHttpTest.java)
-
 
 ## Transaction builders
 
