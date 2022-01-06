@@ -56,7 +56,7 @@ Account properties (or account restrictions) provide means to allow or block spe
 
 ### Aggregate transactions
 
-#### aggregateComplete
+#### AggregateComplete
 
 Aggregate complete transaction allows several inner transactions to be announced as single transaction to the network. Aggregate complete transaction requires all co-signatures to be available at the time of announcement to the network. It is not required to lock funds prior to the announcement.
 
@@ -68,7 +68,7 @@ Aggregate complete transaction allows several inner transactions to be announced
             .build();
 ```
 
-#### aggregateBonded
+#### Aggregate Bonded
 
 Aggregate bonded transaction allows several inner transactions to be announced as single transaction to the network. Aggregate bonded transaction assumes that cosignatories will provide their co-signatures after transaction announcement. It is required to lock funds for this transaction before transaction announcement.
 
@@ -94,7 +94,7 @@ Inner transactions require signer to be specified (that identifies for example w
           ).build();
 ```
 
-### Alias transactions
+### Alias Transactions
 
 Namespace can be used instead of address or mosaic when there is alias defined accordingly.
 #### Alias Address
@@ -104,7 +104,7 @@ Namespace can be used instead of address or mosaic when there is alias defined a
       AliasTransaction alias = transact.aliasAddress().link(account.getAddress()).namespaceId(accNamespaceId).build();
 ```
 
-####Alias Mosaic
+#### Alias Mosaic
 
 ```java
       // create alias for mosaicId using mosaNamespaceId
