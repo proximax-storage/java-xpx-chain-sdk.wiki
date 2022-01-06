@@ -246,6 +246,8 @@ Blockchain configuration can be changed when signed by the nemesis account.
             .blockchainConfig(conf).supportedEntityVersions(entities).build();
 ```
 
+See [E2EBlockchainTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java)
+
 ### Blockchain Upgrade
 
 Blockchain upgrade defines which node version can participate in harvesting.
