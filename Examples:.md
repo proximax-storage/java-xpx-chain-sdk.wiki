@@ -1,10 +1,19 @@
-## Get Transactions Info
+##Type of Requests
+
+### Get Transactions Info
 
 `TransactionHttp` allows caller to announce signed transactions to the network via method `announce`. This is how all transactions are submitted.
 
-See [E2ETransferTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ETransferTest.java#L148) or any other test that submits requests to change something.
+* Get Transaction Information by Transaction ID or Hash
+* Get Transaction Information by Transaction ID or Hash and Group
+* Get Transactions information by Group
+* Get Transactions Information by Transaction IDs or hashes and Groups
+* Get Transaction Status by Transaction Hash or ID
+* Get Transactions Statuses by Transactions Hashes or IDs
 
-## Get Accounts Info
+See [TransactionHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2ETransferTest.java#L148) or any other test that submits requests to change something.
+
+### Get Accounts Info
 
 `AccountHttp` allows caller to query for
 
