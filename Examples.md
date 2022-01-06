@@ -115,7 +115,7 @@ Secret Lock and Proof allow exchange of secret between parties. This can be used
 
 See [LockHttpTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/infrastructure/LockHttpTest.java)
 
-# Transaction builders
+# Transaction
 
 Transaction builders are created by a factory retrieved by `BlockchainApi#transact()` call. Factory provides means to initialize defaults for transaction attributes which usually are used with default values
 * transaction deadline millis - no default. Specifies number of milliseconds after builder `build()` method invocation as a transaction deadline
