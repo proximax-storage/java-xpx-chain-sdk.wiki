@@ -18,7 +18,7 @@ transact.setFeeCalculationStrategy(FeeCalculationStrategy.ZERO);
 
 Many of the builders offer convenience methods which simplify use and to some extent provide checked API for builder use. It is possible to combine the use of convenience methods and standard setters (i.e. lock funds for aggregate and then change the mosaic). Always check JavaDoc for given builder when using it.
 
-### accountLink
+### Account Link
 
 ```java
 AccountLinkTransaction unlink = transact.accountLink().unlink(publicAccount).build();
@@ -327,7 +327,7 @@ Secret lock and secret proof are typically used for cross-chain swaps. Cross-cha
             .build();
 ```
 
-### transfer
+### Transfer
 
 Transfer mosaic and/or a message (see below details for plain-text and secure message) to recipient account.
 
@@ -335,13 +335,13 @@ Transfer mosaic and/or a message (see below details for plain-text and secure me
       TransferTransaction transfer = transact.transfer().mosaics(amount).to(recipient).message(message).build();
 ```
 
-#### plaintext message
+#### Plaintext message
 
 ```java
      PlainMessage message = new PlainMessage("java SDK plain message test");
 ```
 
-#### secure message
+#### Secure message
 
 Secure message is encrypted by private key of sender and public key of recipient
 
