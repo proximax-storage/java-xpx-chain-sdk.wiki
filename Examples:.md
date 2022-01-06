@@ -142,6 +142,8 @@ AccountLinkTransaction unlink = transact.accountLink().unlink(publicAccount).bui
 AccountLinkTransaction link = transact.accountLink().link(publicAccount).build();
 ```
 
+See [E2EAccountLinkTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAccountLinkTest.java)
+
 ### Account Properties
 
 Account properties (or account restrictions) provide means to allow or block specified addresses, entity (transaction) types or mosaics. 
@@ -170,6 +172,8 @@ Account properties (or account restrictions) provide means to allow or block spe
       ModifyAccountPropertyTransaction<EntityType> trans = transact.accountPropEntityType()
             .allowed(Arrays.asList(AccountPropertyModification.add(allowedTransType))).build();
 ```
+
+See [E2EAccountTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAccountTest.java)
 
 ### Aggregate transactions
 
@@ -211,6 +215,8 @@ Inner transactions require signer to be specified (that identifies for example w
           ).build();
 ```
 
+See [E2EAggregateTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAggregateTest.java)
+
 ### Alias Transactions
 
 Namespace can be used instead of address or mosaic when there is alias defined accordingly.
@@ -227,6 +233,8 @@ Namespace can be used instead of address or mosaic when there is alias defined a
       // create alias for mosaicId using mosaNamespaceId
       AliasTransaction alias = transact.aliasMosaic().link(mosaicId).namespaceId(mosaNamespaceId).build();
 ```
+
+See [E2EAliasTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EAliasTest.java)
 
 ### Blockchain Config
 
@@ -246,6 +254,7 @@ Blockchain upgrade defines which node version can participate in harvesting.
       BlockchainUpgradeTransaction trans = transact.blockchainUpgrade().upgradePeriod(upgradePeriod).newVersion(version)
             .build();
 ```
+
 See [E2EBlockchainTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EBlockchainTest.java)
 
 ### Exchange transactions
@@ -315,7 +324,6 @@ Metadata can be attached to mosaics, namespaces and account.
             .create(seedAccount.getPublicAccount(), test_name, test_value, "")
             .build();
 ```
-See [E2EMetadataTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMetadataTest.java)
 
 #### Mosaic Metadata
 
@@ -326,7 +334,7 @@ See [E2EMetadataTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blo
             .build();
 ```
 
-See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java)
+See [E2EMetadataTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMetadataTest.java)
 
 ### Mosaic Levy
 
@@ -338,8 +346,6 @@ Create or modify levy of a mosaic
             .create(levy, mosaicDefinition.getMosaicId())
             .build();
 ```
-
-See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java)
 
 #### Remove Mosaic Levy
 
@@ -360,8 +366,6 @@ Create transaction to create new mosaic.
             .build()
 ```
 
-See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java)
-
 ### Mosaic Supply Change
 
 Change supply of a mosaic. Use convenicence methods `increase` and `decrease`
@@ -376,6 +380,8 @@ Change supply of a mosaic. Use convenicence methods `increase` and `decrease`
             .decrease(mosaicId, BigInteger.TEN)
             .build()
 ```
+
+See [E2EMosaicTest](https://github.com/proximax-storage/java-xpx-chain-sdk/blob/master/src/e2e/java/io/proximax/sdk/E2EMosaicTest.java)
 
 ### Multisig Modification
 
