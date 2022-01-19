@@ -1,6 +1,6 @@
 <b>NOTICE</b> This page will eventually provide walk-through examples of complete feature-set. For now please refer to [integration tests](https://github.com/proximax-storage/java-xpx-chain-sdk/tree/master/src/e2e/java/io/proximax/sdk) for working examples how to use the library.
 
-See also [JavaDoc](https://proximax-storage.github.io/java-xpx-chain-sdk/javadoc/) for SDK documentation.
+See also [JavaDoc](https://proximax-storage.github.io/java-xpx-chain-sdk/javadoc/) for SDK documentation and [Azul Documentation](https://docs.azul.com/core/#).
 
 ## Central blockchain interface ##
 
